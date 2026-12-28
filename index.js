@@ -16,7 +16,7 @@ const article = document.querySelector('article');
     const content = 
     document.querySelector("article") || 
     documnent.querySelector("main") ||
-    document.querySelector('[role="main"]') ||;
+    document.querySelector('[role="main"]') ||
 
     if (content) {
         console.log("Content found!");
