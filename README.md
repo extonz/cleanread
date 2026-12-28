@@ -20,3 +20,7 @@ CleanRead transforms web pages into a clean reading environment by automatically
 - jsDelivr: CSS delivery through CDN.
 - GitHub: Source code and version control.
 
+# Warning
+
+Even tho this is a final version, take in mind that some websites could not work. I'm working on the compatibility of this bookmarklet. 
+
