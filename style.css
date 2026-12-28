@@ -1,0 +1,95 @@
+#cleanread-reader {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    overflow-y: auto;
+    background:#090909;
+    color: #e5e5e5;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+
+}
+
+#cleanread-reader[hidden] {
+    display: none;
+}
+
+.reader-container {
+    width: min(760px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 90px 0 100px;
+}
+
+.reader-close {
+    position: fixed;
+    top: 22px;
+    right: 28px;
+    width: 42px;
+    height: 42px;
+    background: #202020;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.reader-close:hover {
+    background: #333;
+}
+
+.reader-title {
+    color: #fff;
+    font-size: clamp(32px, 5vw, 46px);
+    line-height: 1.15;
+    margin: 0 0 40px;
+}
+
+.reader-content {
+    font-size: 19px;
+    line-height: 1.85;
+    color: #dedede;
+
+}
+
+.reader-content h2,
+.reader-content h3,
+.reader-content h4 {
+    line-height: 1.3;
+    margin: 42px 0 18px;
+color: white;
+}
+
+.reader-content p {
+    margin-bottom: 24px;
+}
+
+.reader-content a {
+    color: #9ab8ff;
+}
+
+.reader-content blockquote {
+    border-left: 3px solid #444;
+    padding-left: 20px;
+    color: #aaa;
+}
+
+.reader-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .reader-container {
+        padding-top: 75px;
+    }
+
+    .reader-content {
+        font-size: 18px;
+    }
+
+    .reader-close {
+        top: 14px;
+        right: 14px;
+    }
+}

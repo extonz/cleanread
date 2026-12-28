@@ -112,13 +112,104 @@ if (bestElement) {
     );
 }
 
-// final reader datas 
-const readerData = {
-    title: pageTitle,
-    content: bestElement
-    ? bestElement.innerText.trim()
-    : document.body.innerText.trim(),
-    url: window.location.href
-};
+console.log("ARTICLE ANCESTORS:");
 
-console.log("Reader data:", readerData);
+let current = Array.from(bestElement.querySelectorAll("p"))
+    .find(p => p.innerText.trim().length > 80);
+
+for (let i = 0; current && i < 8; i++) {
+    console.log({
+        tag: current.tagName,
+        id: current.id,
+        className: current.className,
+        paragraphs: current.querySelectorAll("p").length,
+        textLength: current.innerText.length,
+        preview: current.innerText.trim().slice(0, 100)
+    });
+
+    current = current.parentElement;
+}
+
+// final reader datas 
+
+if (!bestElement) {
+    console.warn("CleanPage: No article content found.");
+} else {
+    const article = bestElement.cloneNode(true);
+
+    const unwanted = [
+        "nav",
+        "footer",
+        "aside",
+        "script",
+        "style",
+        "noscript",
+        "iframe",
+        "form",
+        "button",
+        "input",
+        "select",
+        "textarea",
+        '[role="navigation"]',
+        '[role="complementary"]',
+        '[aria-hidden="true"]',
+        ".advertisement",
+        ".social-share",
+        ".search",
+".search-form",
+".breadcrumb",
+".breadcrumbs",
+".pagination",
+".related-content",
+".related-articles",
+".product",
+".shopping-cart",
+'[aria-label="Search"]',
+'[role="search"]',
+    ];
+
+    article.querySelectorAll(unwanted.join(",")).forEach(element => {
+        element.remove();
+    });
+article.querySelectorAll("p").forEach(paragraph => {
+    const text = paragraph.innerText.trim();
+
+    if (text.length < 20) {
+        paragraph.remove();
+    }
+});
+    const contentTags = [
+        "h1", "h2", "h3", "h4",
+        "p", "ul", "ol",
+        "blockquote", "pre", "table",
+    ];
+
+   const extractedBlocks = Array.from(
+    article.querySelectorAll(contentTags.join(","))
+).filter(element => {
+    const text = element.innerText.trim();
+
+    if (!text || text.length < 20) return false;
+
+    if (
+        /sorry|session has expired|error adding|shopping bag/i.test(text)
+    ) {
+        return false;
+    }
+
+    return !element.parentElement.closest(contentTags.join(","));
+});
+    const readerData = {
+        title: pageTitle,
+        content: extractedBlocks
+            .map(element => element.outerHTML)
+            .join("\n"),
+        url: window.location.href
+    };
+
+    console.log("CleanPage:", readerData);
+    console.log(
+    "Last extracted blocks:",
+    extractedBlocks.slice(-5).map(element => element.innerText.trim())
+);
+}
