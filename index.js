@@ -95,32 +95,22 @@ console.log("Best element found:", bestElement);
 
 
 if (bestElement) {
-    const children = bestElement.querySelectorAll(
-        "article, section, div"
+    const paragraphs = Array.from(
+        bestElement.querySelectorAll("p")
     );
-    children.forEach(element => {
-        const text = element.innerText.trim();
-        const paragraphs = element.querySelectorAll("p").length;
-        const links = element.querySelectorAll("a");
 
-        if (text.length < 500) return; 
+    const usefulParagraphs = paragraphs.filter(paragraph => {
+        const text = paragraph.innerText.trim();
 
-        const linkText = Array.from(links)
-          .reduce((total, link) => total + link.innerText.trim().length, 0);
-
-          const linkDensity = Math.min(LinkText / text.length, 1);
-          
-          const score = text.length
-          + paragraphs * 180
-          - linkDensity * text.length * 0.5; 
-
-          if (score > 0 && score < bestScore) {
-            bestScore = score;
-            bestElement = element; 
-            }
+        return text.length > 80;
     });
+    console.log("Useful paragraphs:", usefulParagraphs.length);
+
+    console.log(
+        "Paragraph preview:",
+        usefulParagraphs.slice(0, 5).map(p => p.innerText.trim())
+    );
 }
-console.log("Refined element", bestElement);
 
 // final reader datas 
 const readerData = {
