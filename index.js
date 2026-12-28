@@ -207,7 +207,77 @@ article.querySelectorAll("p").forEach(paragraph => {
         url: window.location.href
     };
 
-    console.log("CleanPage:", readerData);
+    
+console.log("CleanPage:", readerData);
+
+const originalElements = Array.from(document.body.children);
+const originalDisplays = originalElements.map(
+    element => element.style.display
+);
+
+const originalOverflow = document.body.style.overflow;
+const originalScroll = window.scrollY;
+
+// css
+
+const readerStyle = document.createElement("link");
+
+readerStyle.rel = "stylesheet";
+readerStyle.href = "styles.css";
+
+document.head.appendChild(readerStyle);
+
+// html
+const reader = document.createElement("div");
+reader.id = "cleanread-reader";
+
+reader.innerHTML = `
+    <button
+        id="cleanread-close"
+        class="reader-close"
+        aria-label="Cerrar lector"
+    >
+        &times;
+    </button>
+
+    <main class="reader-container">
+        <h1 class="reader-title" id="reader-title"></h1>
+        <article class="reader-content" id="reader-content"></article>
+    </main>
+`;
+
+
+document.body.appendChild(reader);
+
+
+const title = reader.querySelector("#reader-title");
+const content = reader.querySelector("#reader-content");
+const closeButton = reader.querySelector("#cleanread-close");
+
+title.textContent = readerData.title;
+content.innerHTML = readerData.content;
+
+// hide original page
+originalElements.forEach(element => {
+    element.style.display = "none";
+});
+
+document.body.style.overflow = "hidden";
+
+// close reader
+
+closeButton.addEventListener("click", () => {
+    reader.remove();
+    readerStyle.remove();
+
+    originalElements.forEach((element, index) => {
+        element.style.display = originalDisplays[index];
+    });
+
+    document.body.style.overflow = originalOverflow;
+    window.scrollTo(0, originalScroll);
+});
+
     console.log(
     "Last extracted blocks:",
     extractedBlocks.slice(-5).map(element => element.innerText.trim())
