@@ -223,7 +223,7 @@ const originalScroll = window.scrollY;
 const readerStyle = document.createElement("link");
 
 readerStyle.rel = "stylesheet";
-readerStyle.href = "styles.css";
+readerStyle.href = "https://cdn.jsdelivr.net/gh/extonz/cleanread@main/styles.css";
 
 document.head.appendChild(readerStyle);
 
